@@ -3,10 +3,10 @@ source = "custom"
 
 [shell]
 corner_radius_scale = 0
-button_borders = false
-input_borders = false
-popup_borders = false
-card_borders = false
+button_borders = true
+input_borders = true
+popup_borders = true
+card_borders = true
 show_close_buttons = false
 popup_shadows = false
 polkit_agent = true
@@ -20,30 +20,17 @@ show_location = false
 
 [shell.animation]
 enabled = true
-speed = 1.0
+speed = 1.2
 
 [shell.panel]
 transparency_mode = "solid"
 borders = true
-border_color = "outline"
-border_width = 1.0
 shadow = false
 open_near_click_control_center = true
-open_near_click_launcher = true
-open_near_click_clipboard = true
-open_near_click_wallpaper = true
-open_near_click_session = true
-session_placement = "floating"
-session_position = "center"
-
-[shell.session]
-grid = true
-grid_columns = 1
-show_shortcuts = true
 
 [bar.default]
 position = "top"
-thickness = 30
+thickness = 32
 margin_ends = 0
 radius = 0
 background_opacity = 1.0
@@ -51,11 +38,19 @@ widget_spacing = 14
 shadow = false
 compositor_blur = false
 hover_highlight = false
-font_scale = 1.2
+font_scale = 1.0
 
 start = ["workspaces", "active_window"]
-center = ["clock", "media"]
-end = ["cpu", "ram", "network", "bluetooth", "battery", "tray"]
+center = ["clock", "media", "audio_visualizer"]
+end = ["volume", "brightness", "cpu", "ram", "network", "bluetooth", "battery", "tray"]
+
+[widget.audio_visualizer]
+width = 100
+bands = 16
+mirrored = false
+centered = false
+show_wave = false
+show_when_idle = false
 
 [widget.battery]
 type = "battery"
