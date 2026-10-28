@@ -2,6 +2,8 @@
 source = "custom"
 
 [shell]
+time_format = "{:%H:%M}"
+date_format = "%A, %d %B %Y"
 corner_radius_scale = 0
 button_borders = true
 input_borders = true
@@ -38,7 +40,7 @@ widget_spacing = 14
 shadow = false
 compositor_blur = false
 hover_highlight = false
-font_scale = 1.0
+font_scale = 1.2
 
 start = ["workspaces", "active_window"]
 center = ["clock", "media", "audio_visualizer"]
@@ -103,7 +105,6 @@ hide_delay_ms = 1400
 scale = 1.0
 background_opacity = 0.97
 border = true
-border_color = "outline"
 border_width = 1
 follow_focused_output = false
 offset_x = 20
@@ -146,3 +147,66 @@ enable_volume_sounds = false
 enable_notification_sounds = false
 enable_power_sounds = false
 enable_screenshot_sounds = false
+
+[idle]
+pre_action_fade_seconds = 0.2
+
+[idle.behavior.dim-display]
+enabled = true
+timeout = 150
+action = "command"
+command = "brightnessctl -s set 10"
+resume_command = "brightnessctl -r"
+
+[idle.behavior.keyboard-backlight]
+enabled = true
+timeout = 150
+action = "command"
+command = "brightnessctl -sd rgb:kbd_backlight set 0"
+resume_command = "brightnessctl -rd rgb:kbd_backlight"
+
+[idle.behavior.lock]
+enabled = true
+timeout = 300
+action = "lock"
+
+[idle.behavior.screen-off]
+enabled = true
+timeout = 330
+action = "screen_off"
+
+[idle.behavior.suspend]
+enabled = true
+timeout = 500
+action = "suspend"
+
+
+[lockscreen]
+enabled = true
+lock_before_suspend = true
+grace_period_seconds = 0
+
+# Capture the desktop before locking, like Hyprlock's screenshot background.
+blurred_desktop = true
+
+# Keep the background blurred but relatively subtle.
+blur_intensity = 0.5
+tint_intensity = 0.15
+
+# Similar to your short fade animations.
+transition = ["fade"]
+transition_duration = 500
+
+[lockscreen_widgets]
+enabled = true
+widget_order = ["clock_main"]
+
+[lockscreen_widgets.widget.clock_main]
+type = "clock"
+cx = 220.0
+cy = 780.0
+scale = 1.5
+rotation = 0.0
+
+[lockscreen_widgets.widget.clock_main.settings]
+format = "{:%H:%M}\n{:%A, %d %B %Y}"
