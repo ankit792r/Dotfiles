@@ -122,12 +122,11 @@ environment {
   BROWSER "firefox"
 }
 
-spawn-at-startup "noctalia"
-
+spawn-sh-at-startup "uwsm-app -- noctalia"
 // spawn-sh-at-startup "uwsm-app -- waybar"
 // spawn-sh-at-startup "uwsm-app -- mako"
-spawn-sh-at-startup "uwsm-app -- hypridle"
-spawn-sh-at-startup "uwsm-app -- wlsunset -t 5000"
+// spawn-sh-at-startup "uwsm-app -- hypridle"
+// spawn-sh-at-startup "uwsm-app -- wlsunset -t 5000"
 
 spawn-sh-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-sh-at-startup "uwsm-app -- cliphist store"
@@ -285,7 +284,11 @@ binds {
     Mod+Backspace hotkey-overlay-title="Show power menu" { spawn-sh "uwsm-app power-menu"; }
     Mod+Backslash hotkey-overlay-title="Show system menu" { spawn-sh "uwsm-app system-menu"; }
     // Mod+Space hotkey-overlay-title="Run an Application" { spawn-sh "uwsm-app app-menu"; } 
-    Mod+Alt+L hotkey-overlay-title="Lock the Screen" { spawn-sh "pkill hyprlock || hyprlock"; }
+    // Mod+Alt+L hotkey-overlay-title="Lock the Screen" { spawn-sh "pkill hyprlock || hyprlock"; }
+
+    Mod+Alt+L hotkey-overlay-title="Lock the Screen" {
+    spawn-sh "noctalia msg session lock";
+}
 
     Mod+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
     
