@@ -1,4 +1,4 @@
-sway
+niri
 waybar
 rofi-wayland
 mako
@@ -6,8 +6,6 @@ kitty
 xdg-desktop-portal-wlr
 xwayland-satellite
 polkit-gnome
-hyprlock
-hypridle
 grim
 slurp
 wayland

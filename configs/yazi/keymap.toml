@@ -2,3 +2,9 @@
 on = ["<Enter>"]
 run = "enter"
 desc = "Enter directory"
+
+[[mgr.prepend_keymap]]
+on   = [ "e" ]
+run  = 'shell "./%s1" --block'
+desc = "Execute hovered file"
+

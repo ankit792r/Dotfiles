@@ -36,5 +36,8 @@ fzf_history() {
   fi
 }
 
+weather() {
+    curl -s "wttr.in/${1:-Mumbai}"
+}
 
 bind -x '"\C-r": fzf_history'
