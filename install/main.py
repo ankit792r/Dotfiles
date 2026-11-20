@@ -4,14 +4,14 @@ from theme import copy_icon_and_cursor_themes
 
 if __name__ == "__main__":
     print("\n\tInstalling packages\n")
-    install_from_package_dir()
+    # install_from_package_dir()
 
     print("\n\tInstalling configs\n")
     link_configs()
-    link_home_dotfiles()
+    # link_home_dotfiles()
 
     print("\n\tInstalling themes\n")
-    copy_icon_and_cursor_themes()
+    # copy_icon_and_cursor_themes()
    
     # print("\n\tConfiguring SDDM\n")
     # configure_sddm()

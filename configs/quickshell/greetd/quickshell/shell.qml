@@ -7,19 +7,20 @@ import Quickshell.Services.Greetd
 ShellRoot {
     id: root
 
-    readonly property color background: "#1e1e2e"
+    readonly property color background: "#191724"// base
     readonly property color surface: "#313244"
     readonly property color border: "#45475a"
-    readonly property color text: "#cdd6f4"
-    readonly property color subtext: "#a6adc8"
-    readonly property color muted: "#7f849c"
-    readonly property color urgent: "#f38ba8"
-    readonly property color scrim: "#11111b"
+    readonly property color activeBorder: "#7B8394"
+    readonly property color text: "#908caa"     // text
+    readonly property color subtext: "#a6adc8"  // subtle
+    readonly property color muted: "#6e6a86"    // muted
+    readonly property color urgent: "#eb6f92"   // love
+    readonly property color success: "#31748f"  // pine
+    readonly property color warning: "#ebbcba"  // rose
+    readonly property color scrim: "#1f1d2e"
     readonly property string fontFamily: "Iosevka Nerd Font"
 
-    property var sessions: [
-        { file: "niri.desktop", label: "Niri", command: ["uwsm start -F -- niri-session"], desktop: "niri" }
-    ]
+    property var sessions: []
     property int sessionIndex: 0
     property bool sessionMenuOpen: false
 
@@ -59,13 +60,16 @@ ShellRoot {
         return out
     }
 
-    // Input is each session file prefixed by "@@ <path>".
+    // Input is each session file prefixed by "@@ <wayland|x11> <path>".
     function parseSessions(raw) {
         var out = []
         var chunks = String(raw || "").split(/^@@ /m)
         for (var c = 0; c < chunks.length; c++) {
             var lines = chunks[c].split("\n")
-            var file = lines[0].trim().replace(/^.*\//, "")
+            var header = lines[0].trim().split(/\s+/)
+            if (header.length < 2) continue
+            var type = header[0] === "x11" ? "x11" : "wayland"
+            var file = header[header.length - 1].replace(/^.*\//, "")
             if (!/\.desktop$/.test(file)) continue
             var inEntry = false
             var name = "", exec = "", names = "", hidden = false
@@ -89,8 +93,21 @@ ShellRoot {
             if (!name || command.length === 0 || command[0] === "" || hidden) continue
             var desktop = names.split(";")[0].trim()
                 || name.split(/\s+/)[0].toLowerCase()
-            out.push({ file: file, label: name, command: command, desktop: desktop })
+            out.push({
+                file: file,
+                label: name,
+                command: command,
+                desktop: desktop,
+                type: type
+            })
         }
+        out.sort(function(a, b) {
+            var left = a.label.toLowerCase()
+            var right = b.label.toLowerCase()
+            if (left < right) return -1
+            if (left > right) return 1
+            return 0
+        })
         return out
     }
 
@@ -156,6 +173,11 @@ ShellRoot {
             failure = true
             return
         }
+        if (sessions.length === 0) {
+            notice = "No sessions found"
+            failure = true
+            return
+        }
         if (secret === "") {
             notice = "Enter your password"
             failure = true
@@ -185,21 +207,45 @@ ShellRoot {
     }
 
     Process {
-        command: ["sh", "-c", "for f in /usr/share/wayland-sessions/*.desktop; do [ -f \"$f\" ] && { echo \"@@ $f\"; cat \"$f\"; }; done"]
+        command: ["sh", "-c",
+            "dirs=${XDG_DATA_HOME:-$HOME/.local/share}:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}; " +
+            "oldifs=$IFS; IFS=:; set -- $dirs; IFS=$oldifs; seen=; " +
+            "for base do " +
+            "  for kind in wayland-sessions xsessions; do " +
+            "    [ -d \"$base/$kind\" ] || continue; " +
+            "    for f in \"$base/$kind\"/*.desktop; do " +
+            "      [ -f \"$f\" ] || continue; " +
+            "      name=${f##*/}; " +
+            "      case \";$seen;\" in *\";$name;\"*) continue ;; esac; " +
+            "      try=$(sed -n 's/^TryExec=//p' \"$f\" | head -n 1); " +
+            "      if [ -n \"$try\" ]; then " +
+            "        case $try in " +
+            "          /*) [ -x \"$try\" ] || continue ;; " +
+            "          *) command -v \"$try\" >/dev/null 2>&1 || continue ;; " +
+            "        esac; " +
+            "      fi; " +
+            "      seen=\"$seen;$name\"; " +
+            "      type=wayland; [ \"$kind\" = xsessions ] && type=x11; " +
+            "      printf '@@ %s %s\\n' \"$type\" \"$f\"; cat \"$f\"; " +
+            "    done; " +
+            "  done; " +
+            "done"]
         running: true
         stdout: StdioCollector {
             onStreamFinished: {
                 var found = root.parseSessions(text)
-                if (found.length === 0) return
+                var keep = root.sessions.length > 0 ? root.sessions[root.sessionIndex].file : ""
                 var pick = 0
-                for (var i = 0; i < found.length; i++) {
-                    if (found[i].file === "niri.desktop") {
-                        pick = i
-                        break
+                if (keep !== "") {
+                    for (var i = 0; i < found.length; i++) {
+                        if (found[i].file === keep) {
+                            pick = i
+                            break
+                        }
                     }
                 }
                 root.sessions = found
-                root.sessionIndex = pick
+                root.sessionIndex = found.length === 0 ? 0 : pick
             }
         }
     }
@@ -237,13 +283,19 @@ ShellRoot {
 
         function onReadyToLaunch() {
             var session = root.sessions[root.sessionIndex]
+            if (!session) {
+                root.notice = "No sessions found"
+                root.failure = true
+                root.resetAuth()
+                return
+            }
             root.notice = "Starting " + session.label
             root.failure = false
             root.pendingSecret = ""
             root.awaitingResponse = false
 
             Greetd.launch(session.command, [
-                "XDG_SESSION_TYPE=wayland",
+                "XDG_SESSION_TYPE=" + (session.type === "x11" ? "x11" : "wayland"),
                 "XDG_SESSION_DESKTOP=" + session.desktop,
                 "XDG_CURRENT_DESKTOP=" + session.desktop
             ])
