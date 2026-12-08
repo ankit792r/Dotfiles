@@ -278,8 +278,8 @@ binds {
     Mod+Shift+B hotkey-overlay-title="Open Browser (private)" { spawn-sh "firefox --private-window"; }
     Mod+E hotkey-overlay-title="Open file manager" { spawn-sh "alacritty -e yazi"; }
 
-    Mod+Backspace hotkey-overlay-title="Show power menu" { spawn-sh "uwsm-app power-menu"; }
-    Mod+Backslash hotkey-overlay-title="Show system menu" { spawn-sh "uwsm-app system-menu"; }
+    Mod+Backspace hotkey-overlay-title="Show power menu" { spawn-sh "qs ipc call power toggle"; }
+    // Mod+Backslash hotkey-overlay-title="Show system menu" { spawn-sh "uwsm-app system-menu"; }
     // Mod+Space hotkey-overlay-title="Run an Application" { spawn-sh "uwsm-app app-menu"; } 
     // Mod+Alt+L hotkey-overlay-title="Lock the Screen" { spawn-sh "pkill hyprlock || hyprlock"; }
 
