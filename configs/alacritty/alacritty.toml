@@ -4,6 +4,7 @@ import = [
   # "./moonfly.toml"
   # "./rosepine.toml"
   "./vague.toml"
+    "~/.config/alacritty/themes/noctalia.toml",
 ]
 
 [env]
