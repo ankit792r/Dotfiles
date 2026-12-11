@@ -1,0 +1,450 @@
+# ============================================================
+# UMBRIEL CONFIGURATION
+# Converted from Niri
+# ============================================================
+
+[general]
+mod_key = "Super"
+show_cheatsheet = true
+xwayland = true
+xwayland_xsettings = true
+nvidia_sync_workaround = true
+
+autostart = [
+    "uwsm-app -- quickshell",
+    "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
+    "uwsm-app -- cliphist store",
+    "uwsm-app -- udiskie",
+]
+
+# ============================================================
+# ENVIRONMENT
+# ============================================================
+
+[environment]
+GTK_THEME = "Adwaita:dark"
+GTK_APPLICATION_PREFER_DARK_THEME = "1"
+QT_QPA_PLATFORMTHEME = "qt5ct"
+EDITOR = "nvim"
+MOZ_ENABLE_WAYLAND = "1"
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+QT_QPA_PLATFORM = "wayland"
+QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
+SDL_VIDEODRIVER = "wayland"
+_JAVA_AWT_WM_NONREPARENTING = "1"
+XCURSOR_SIZE = "24"
+XCURSOR_THEME = "Bibata-Modern-Classic"
+MOZ_DBUS_REMOTE = "1"
+GDK_BACKEND = "wayland,x11"
+CLUTTER_BACKEND = "wayland"
+GBM_BACKEND = "nvidia-drm"
+__GLX_VENDOR_LIBRARY_NAME = "nvidia"
+OZONE_PLATFORM = "wayland"
+TERMINAL = "foot"
+BROWSER = "firefox"
+
+# ============================================================
+# OUTPUT
+# ============================================================
+
+[output."eDP-1"]
+mode = "1920x1080"
+scale = 1
+position = [1280, 0]
+
+# ============================================================
+# LAYOUT
+# ============================================================
+
+[layout]
+mode = "scrolling"
+gap = 8
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_focused = "never"
+
+# ============================================================
+# APPEARANCE
+# ============================================================
+
+[appearance]
+prefer_no_csd = true
+border_width = 2.4
+
+[colors]
+background = "#191724"
+
+# ============================================================
+# INPUT
+# ============================================================
+
+[input.keyboard]
+repeat_delay = 200
+repeat_rate = 40
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+accel_profile = "flat"
+
+[input.mouse]
+accel_profile = "flat"
+accel_speed = 0.1
+scroll_factor = 1.4
+
+# ============================================================
+# CURSOR
+# ============================================================
+
+[input.cursor]
+theme = "Qogir-cursors"
+size = 28
+hide_when_typing = true
+hide_after_inactive_ms = 2500
+
+# ============================================================
+# OVERVIEW
+# ============================================================
+
+[overview]
+zoom = 0.65
+
+# ============================================================
+# WINDOW RULES
+# ============================================================
+
+# Firefox
+[[window_rule]]
+match.app_id = "^firefox$"
+opacity = 1.0
+default_scrolling_extent = 0.75
+
+# Firefox Picture-in-Picture
+[[window_rule]]
+match.app_id = "^firefox$"
+match.title = "^Picture-in-Picture$"
+default_floating = true
+
+# Password managers: exclude from captures
+[[window_rule]]
+match.app_id = [
+    "^org\\.keepassxc\\.KeePassXC$",
+    "^org\\.gnome\\.World\\.Secrets$"
+]
+block_capture = true
+
+# Picture-in-picture and KDE Connect
+[[window_rule]]
+match.title = [
+    "^Picture-in-Picture$",
+    "^Picture in picture$"
+]
+default_floating = true
+default_floating_position = [20, 20]
+default_floating_size = [0.22, 0.22]
+
+[[window_rule]]
+match.app_id = "^org\\.kde\\.kdeconnect\\.daemon$"
+default_floating = true
+default_floating_position = [20, 20]
+default_floating_size = [0.22, 0.22]
+
+# File dialogs and libraries
+[[window_rule]]
+match.title = [
+    "^save to$",
+    "^Library$",
+    "^File Upload$"
+]
+default_floating = true
+default_floating_size = [1000, 600]
+
+# Utility windows
+[[window_rule]]
+match.app_id = [
+    "^Pinentry-gtk$",
+    "^Tk$",
+    "^mpv$",
+    "^soffice$",
+    "^thunar$",
+    "^wev$",
+    "^xarchiver$"
+]
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^gimp$"
+match.title = "^Preferences$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^firefox$"
+match.title = [
+    "^Picture-in-Picture$",
+    "^Library$",
+    "^About Mozilla Firefox$"
+]
+default_floating = true
+
+[[window_rule]]
+match.title = "^Waynotes$"
+default_floating = true
+
+# Terminal-based system utilities
+[[window_rule]]
+match.app_id = [
+    "^bluetui$",
+    "^pulsemixer$",
+    "^nmtui$",
+    "^dashboard$",
+    "^ncdu$",
+    "^battery$",
+    "^sensors$",
+    "^wlctl$"
+]
+default_floating = true
+default_floating_size = [0.50, 0.55]
+default_floating_position = [20, 20]
+
+# Satty
+[[window_rule]]
+match.app_id = "^com\\.gabm\\.satty$"
+default_floating = true
+default_floating_size = [730, 300]
+
+# ============================================================
+# LAYER RULES
+# ============================================================
+
+[[layer_rule]]
+match.namespace = "^noctalia-"
+blur = false
+
+[[layer_rule]]
+match.namespace = [
+    "^wallpaper$",
+    "^hyprpaper$",
+    "^swaybg$",
+    "^mpvpaper$"
+]
+place_within_backdrop = true
+
+[[layer_rule]]
+match.namespace = "^mako$"
+block_capture = true
+
+[[layer_rule]]
+match.namespace = [
+    "^hyprlock$",
+    "^swaylock$"
+]
+block_capture = true
+
+[[layer_rule]]
+match.namespace = [
+    "^grimblast$",
+    "^slurp$"
+]
+place_within_backdrop = true
+
+# ============================================================
+# KEYBINDINGS
+# ============================================================
+
+[keybinds]
+
+# Applications
+"Mod+Return" = "spawn kitty"
+"Mod+B" = "spawn firefox"
+"Mod+Shift+B" = "spawn firefox --private-window"
+"Mod+E" = "spawn alacritty -e yazi"
+
+# Noctalia / QuickShell
+"Mod+BackSpace" = "spawn qs ipc call power toggle"
+"Mod+Alt+L" = "spawn qs ipc call lock lock"
+"Mod+Space" = "spawn qs ipc call launcher toggle"
+
+# Overview and window management
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Q" = "window-close"
+
+# Volume
+"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true }
+
+# Media
+"XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked = true }
+"XF86AudioStop" = { action = "spawn playerctl stop", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true }
+
+# Brightness
+"XF86MonBrightnessUp" = { action = "spawn brightnessctl --class=backlight set +5%", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn brightnessctl --class=backlight set 5%-", allow_when_locked = true }
+
+# Mirror output
+"Mod+Ctrl+E" = "spawn sh -c 'wl-mirror $(umbriel outputs --json | jq -r \"[.[] | select(.focused)][0].name\")'"
+
+# Focus
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+
+# Move windows
+"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+Down" = "window-move-down"
+"Mod+Ctrl+Up" = "window-move-up"
+"Mod+Ctrl+Right" = "column-move-right"
+
+"Mod+Ctrl+H" = "column-move-left"
+"Mod+Ctrl+J" = "window-move-down"
+"Mod+Ctrl+K" = "window-move-up"
+"Mod+Ctrl+L" = "column-move-right"
+
+# Focus first / last
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End" = "column-move-to-last"
+
+# Monitor focus
+"Mod+Shift+Left" = "output-focus-left"
+"Mod+Shift+Down" = "output-focus-down"
+"Mod+Shift+Up" = "output-focus-up"
+"Mod+Shift+Right" = "output-focus-right"
+
+"Mod+Shift+H" = "output-focus-left"
+"Mod+Shift+J" = "output-focus-down"
+"Mod+Shift+K" = "output-focus-up"
+"Mod+Shift+L" = "output-focus-right"
+
+# Move columns between monitors
+"Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+
+"Mod+Shift+Ctrl+H" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+J" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+K" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+L" = "column-move-to-output-right"
+
+# Workspaces
+"Mod+Page_Down" = "workspace-focus-down"
+"Mod+Page_Up" = "workspace-focus-up"
+"Mod+U" = "workspace-focus-down"
+"Mod+I" = "workspace-focus-up"
+
+"Mod+Ctrl+Page_Down" = "window-move-to-workspace --relative 1"
+"Mod+Ctrl+Page_Up" = "window-move-to-workspace --relative -1"
+"Mod+Ctrl+U" = "window-move-to-workspace --relative 1"
+"Mod+Ctrl+I" = "window-move-to-workspace --relative -1"
+
+"Mod+Shift+Page_Down" = "workspace-move-down"
+"Mod+Shift+Page_Up" = "workspace-move-up"
+"Mod+Shift+U" = "workspace-move-down"
+"Mod+Shift+I" = "workspace-move-up"
+
+# Workspace navigation by number
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+
+"Mod+Ctrl+1" = "window-move-to-workspace --index 1"
+"Mod+Ctrl+2" = "window-move-to-workspace --index 2"
+"Mod+Ctrl+3" = "window-move-to-workspace --index 3"
+"Mod+Ctrl+4" = "window-move-to-workspace --index 4"
+"Mod+Ctrl+5" = "window-move-to-workspace --index 5"
+"Mod+Ctrl+6" = "window-move-to-workspace --index 6"
+"Mod+Ctrl+7" = "window-move-to-workspace --index 7"
+"Mod+Ctrl+8" = "window-move-to-workspace --index 8"
+"Mod+Ctrl+9" = "window-move-to-workspace --index 9"
+
+# Scrolling
+"Mod+WheelScrollDown" = "workspace-focus-down"
+"Mod+WheelScrollUp" = "workspace-focus-up"
+"Mod+Ctrl+WheelScrollDown" = "window-move-to-workspace --relative 1"
+"Mod+Ctrl+WheelScrollUp" = "window-move-to-workspace --relative -1"
+
+"Mod+WheelScrollRight" = "window-focus-right"
+"Mod+WheelScrollLeft" = "window-focus-left"
+
+"Mod+Ctrl+WheelScrollRight" = "column-move-right"
+"Mod+Ctrl+WheelScrollLeft" = "column-move-left"
+
+"Mod+Shift+WheelScrollDown" = "window-focus-right"
+"Mod+Shift+WheelScrollUp" = "window-focus-left"
+
+"Mod+Ctrl+Shift+WheelScrollDown" = "column-move-right"
+"Mod+Ctrl+Shift+WheelScrollUp" = "column-move-left"
+
+# Consume / expel windows
+"Mod+BracketLeft" = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+
+"Mod+Comma" = "window-consume-left"
+"Mod+Period" = "window-consume-right"
+
+# Width presets
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+
+"Mod+Ctrl+Shift+R" = "window-cycle-secondary-extent"
+"Mod+Ctrl+R" = "window-reset-secondary-extent"
+
+# Maximize / fullscreen
+"Mod+F" = "window-toggle-maximize"
+"Mod+Shift+F" = "window-toggle-fullscreen"
+"Mod+M" = "window-toggle-maximize-to-edges"
+"Mod+Ctrl+F" = "window-toggle-maximize"
+
+# Center
+"Mod+C" = "column-center"
+"Mod+Ctrl+C" = "column-center"
+
+# Width adjustments
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
+
+# Height adjustments
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+
+# Floating
+"Mod+V" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
+
+# Tabbed columns
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+
+# Screenshots
+"Print" = "screenshot"
+"Ctrl+Print" = "screenshot-output"
+"Alt+Print" = "screenshot-window"
+
+# Shortcut inhibition
+"Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+# Exit
+"Mod+Shift+E" = "quit"
+"Ctrl+Alt+Delete" = "quit"
+
+# Power off monitors
+"Mod+Shift+P" = "output-power-off"
+

@@ -1,9 +1,8 @@
-[theme]
-source = "custom"
-mode = "dark"
-shell_mode = "follow"
-# source = "builtin"
-builtin = "Rosé Pine"
+# [theme]
+# mode = "dark"
+# shell_mode = "follow"
+# # source = "builtin"
+# # builtin = "Rosé Pine"
 
 [shell]
 time_format = "{:%H:%M}"
@@ -21,12 +20,9 @@ font_family = "Iosevka Nerd Font"
 offline_mode = true
 setup_wizard_enabled = false
 
-niri_overview_type_to_launch_enabled = true
-show_location = false
-
 [shell.animation]
 enabled = true
-speed = 1.2
+speed = 1
 
 [shell.panel]
 transparency_mode = "solid"
@@ -36,7 +32,7 @@ open_near_click_control_center = true
 
 [bar.default]
 position = "top"
-thickness = 32
+thickness = 28
 margin_ends = 0
 radius = 0
 background_opacity = 0.8
@@ -44,7 +40,7 @@ widget_spacing = 14
 shadow = false
 compositor_blur = false
 hover_highlight = false
-font_scale = 1.2
+font_scale = 1
 
 start = ["workspaces", "active_window"]
 center = ["clock", "media", "audio_visualizer"]
@@ -52,7 +48,7 @@ end = ["volume", "brightness", "cpu", "ram", "network", "bluetooth", "battery", 
 
 [widget.audio_visualizer]
 width = 100
-bands = 16
+bands = 20
 mirrored = false
 centered = false
 show_wave = false
@@ -188,10 +184,8 @@ action = "suspend"
 [lockscreen]
 enabled = true
 lock_before_suspend = true
-grace_period_seconds = 0
-
-# Capture the desktop before locking, like Hyprlock's screenshot background.
-blurred_desktop = true
+grace_period_seconds = 1
+blurred_desktop = false
 
 # Keep the background blurred but relatively subtle.
 blur_intensity = 0.5
