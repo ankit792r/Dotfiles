@@ -1,28 +1,11 @@
-# ==============================================================================
-# Umbriel configuration, converted from ~/.config/niri/config.kdl
-#
-# Shell: Noctalia (native `noctalia` binary, controlled with `noctalia msg ...`)
-# Check edits with:  umbriel config validate
-# Reference:         https://docs.noctalia.dev/umbriel/
-#                    umbriel msg --help   (every compositor action)
-#                    noctalia msg --help  (every shell command)
-# ==============================================================================
-
-# ==============================================================================
-# General
-# ==============================================================================
 [general]
 mod_key = "Super"
-# niri: hotkey-overlay { skip-at-startup }
 show_cheatsheet = false
 xwayland = true
 xwayland_xsettings = true
 nvidia_sync_workaround = true
-# niri: debug { honor-xdg-activation-with-invalid-serial }
-# Lets Noctalia notification actions activate/focus their windows.
 focus_on_activate = true
 
-# niri: spawn-sh-at-startup ...
 autostart = [
     "noctalia",                                                 # was: uwsm-app -- quickshell
     "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
@@ -55,7 +38,7 @@ CLUTTER_BACKEND = "wayland"
 GBM_BACKEND = "nvidia-drm"
 __GLX_VENDOR_LIBRARY_NAME = "nvidia"
 OZONE_PLATFORM = "wayland"
-TERMINAL = "foot"
+TERMINAL = "kitty"
 BROWSER = "firefox"
 
 # ==============================================================================
@@ -151,7 +134,7 @@ unfocused = "#3A3A46FF"
 # Overview
 # ==============================================================================
 [overview]
-zoom = 0.65
+zoom = 0.7
 # niri-style "place-within-backdrop" for the wallpaper (noctalia-wallpaper):
 # keep the wallpaper only in the static backdrop behind the zoomed-out
 # workspaces instead of mirroring a copy into every workspace card, and show it

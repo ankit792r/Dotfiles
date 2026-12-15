@@ -3,7 +3,6 @@ import = [
   # "./mocha.toml"
   # "./moonfly.toml"
   # "./rosepine.toml"
-  "./vague.toml"
     "~/.config/alacritty/themes/noctalia.toml",
 ]
 
