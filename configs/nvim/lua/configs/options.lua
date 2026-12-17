@@ -79,8 +79,8 @@ vim.cmd([[highlight MsgSeparator guifg = #d8a657]])
 vim.cmd(":hi statusline guibg=NONE")
 
 vim.diagnostic.config({
-	virtual_lines = true,
-	virtual_text = false,
+	virtual_lines = false,
+	virtual_text = true,
 	underline = false,
 	update_in_insert = false,
 	severity_sort = true,
