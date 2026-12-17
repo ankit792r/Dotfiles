@@ -7,17 +7,15 @@ nvidia_sync_workaround = true
 focus_on_activate = true
 
 autostart = [
-    "noctalia",                                                 # was: uwsm-app -- quickshell
-    "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
-    "wl-paste --type text --watch cliphist store",              # was: cliphist store (needs wl-paste to feed it)
-    "wl-paste --type image --watch cliphist store",
-    "udiskie",
+  "noctalia",
+  "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
+  "wl-paste --type text --watch cliphist store",
+  "wl-paste --type image --watch cliphist store",
+  "udiskie",
 ]
 
 # ==============================================================================
 # Environment
-# XDG_CURRENT_DESKTOP / XDG_SESSION_TYPE are dropped: Umbriel sets them itself,
-# and forcing "niri" would make xdg-desktop-portal pick the wrong backend.
 # ==============================================================================
 [environment]
 GTK_THEME = "Adwaita:dark"
@@ -44,11 +42,11 @@ BROWSER = "firefox"
 # ==============================================================================
 # Outputs
 # ==============================================================================
-[output."eDP-1"]
-mode = "1920x1080"
-scale = 1.0
-transform = "normal"
-position = [1280, 0]
+# [output."eDP-1"]
+# mode = "1920x1080"
+# scale = 1.0
+# transform = "normal"
+# position = [1280, 0]
 
 # ==============================================================================
 # Input
@@ -65,21 +63,19 @@ accel_profile = "flat"
 
 [input.mouse]
 accel_profile = "flat"
-sensitivity = 0.1        # niri: accel-speed 0.1
+sensitivity = 0.1
 scroll_factor = 1.4
 
-# niri: focus-follows-mouse max-scroll-amount="15%"
 [input.focus]
 follows_mouse = "sloppy"
 follows_mouse_max_scroll = 0.15
 
-# niri: cursor { ... } + warp-mouse-to-focus
 [input.cursor]
 theme = "Qogir-cursors"
 size = 28
 hide_when_typing = true
 hide_timeout_ms = 2500
-follows_focus = true     # niri: warp-mouse-to-focus
+follows_focus = true
 
 # ==============================================================================
 # Layout
@@ -87,12 +83,12 @@ follows_focus = true     # niri: warp-mouse-to-focus
 [layout]
 mode = "scrolling"
 gap = 8
-extent_presets = [0.33333, 0.5, 0.66667]   # niri: preset-column-widths
+extent_presets = [0.33333, 0.5, 0.66667]
 
 [layout.scrolling]
-default_extent_fraction = 0.5              # niri: default-column-width 0.5
-center_focused = "never"                   # niri: center-focused-column "never"
-center_underfull_strip = true              # closest to niri: always-center-single-column
+default_extent_fraction = 0.5
+center_focused = "never"
+center_underfull_strip = true
 
 [layout.struts]
 left = 0
@@ -105,27 +101,17 @@ bottom = 0
 # ==============================================================================
 [appearance]
 prefer_no_csd = true
-border_width = 2          # niri: 2.4 (Umbriel takes whole pixels)
-corner_radius = 0         # niri had square corners
+border_width = 2
+corner_radius = 0
 
-# niri only drew shadows on the floating windows matched below; those rules
-# turn shadow back on. Values copied from your niri shadow blocks.
-[appearance.shadow]
-enabled = false
-softness = 60
-offset_x = 0
-offset_y = 10
 
 [colors]
-backdrop = "#191724FF"    # niri: layout { background-color }
-shadow = "#000000FF"
+# backdrop = "#191724FF"
+# shadow = "#000000FF"
 
-# Transparent workspace cards in the overview, so the backdrop wallpaper shows
-# through them (overrides the opaque color from Noctalia's noctalia.toml).
 [colors.overview]
 workspace_background = "#00000000"
 
-# niri: focus-ring is off, border is on
 [colors.border]
 focused = "#7B8394FF"
 unfocused = "#3A3A46FF"
@@ -135,14 +121,8 @@ unfocused = "#3A3A46FF"
 # ==============================================================================
 [overview]
 zoom = 0.7
-# niri-style "place-within-backdrop" for the wallpaper (noctalia-wallpaper):
-# keep the wallpaper only in the static backdrop behind the zoomed-out
-# workspaces instead of mirroring a copy into every workspace card, and show it
-# sharp rather than blurred. Cards use colors.overview.workspace_background,
-# which Noctalia's theme sets at runtime.
 workspace_wallpaper = false
-background_blur = false
-# Clean cards: no numbered shortcut badges, no close buttons
+background_blur = true
 shortcuts = false
 close_buttons = false
 
@@ -179,7 +159,10 @@ default_scrolling_extent = 0.75
 
 # Password managers: hide from screenshots/screencasts
 [[window_rule]]
-match.app_id = ["^org\\.keepassxc\\.KeePassXC$", "^org\\.gnome\\.World\\.Secrets$"]
+match.app_id = [
+  "^org\\.keepassxc\\.KeePassXC$",
+  "^org\\.gnome\\.World\\.Secrets$",
+]
 block_capture = true
 
 # Picture-in-Picture and KDE Connect: small, floating, bottom right
@@ -212,10 +195,6 @@ match.app_id = ["^Pinentry-gtk$", "^Tk$", "^mpv$", "^wev$", "^xarchiver$"]
 default_floating = true
 
 [[window_rule]]
-match.title = "^Waynotes$"
-default_floating = true
-
-[[window_rule]]
 match.app_id = "^gimp$"
 match.title = "Preferences"
 default_floating = true
@@ -237,7 +216,16 @@ default_floating = true
 
 # Terminal TUI tools: floating, focused, bottom right
 [[window_rule]]
-match.app_id = ["^bluetui$", "^pulsemixer$", "^nmtui$", "^dashboard$", "^ncdu$", "^battery$", "^sensors$", "^wlctl$"]
+match.app_id = [
+  "^bluetui$",
+  "^pulsemixer$",
+  "^nmtui$",
+  "^dashboard$",
+  "^ncdu$",
+  "^battery$",
+  "^sensors$",
+  "^wlctl$",
+]
 default_floating = true
 default_focused = true
 default_position = { x = 20, y = 20, anchor = "bottom_right" }
@@ -262,6 +250,10 @@ blur = false
 match.namespace = ["^mako$", "^hyprlock$", "^swaylock$"]
 block_capture = true
 
+[[window_rule]]
+match.app_id = "^kitty$"
+blur = true
+
 # ==============================================================================
 # Keybinds
 # Defining this table replaces Umbriel's built-in binds entirely.
@@ -269,94 +261,94 @@ block_capture = true
 [keybinds]
 
 # ---- Applications ------------------------------------------------------------
-"Mod+Return"  = { action = "spawn kitty", repeat = false }
-"Mod+B"       = { action = "spawn firefox", repeat = false }
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+B" = { action = "spawn firefox", repeat = false }
 "Mod+Shift+B" = { action = "spawn firefox --private-window", repeat = false }
-"Mod+E"       = { action = "spawn luciole", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
 
 # ---- Noctalia shell ----------------------------------------------------------
-"Mod+BackSpace" = { action = "spawn noctalia msg panel-toggle session", repeat = false }   # power menu
-"Mod+Alt+L"     = { action = "spawn noctalia msg session lock", repeat = false }          # lock screen
-"Mod+Space"     = { action = "spawn noctalia msg panel-toggle launcher", repeat = false } # app launcher
+"Mod+BackSpace" = { action = "spawn noctalia msg panel-toggle session", repeat = false } # power menu
+"Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }             # lock screen
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }    # app launcher
 
 # ---- Overview / close --------------------------------------------------------
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+Q" = "window-close"
 
 # ---- Volume / media / brightness (through Noctalia, so its OSD shows) --------
-"XF86AudioRaiseVolume"  = { action = "spawn noctalia msg volume-up 10", allow_when_locked = true }
-"XF86AudioLowerVolume"  = { action = "spawn noctalia msg volume-down 10", allow_when_locked = true }
-"XF86AudioMute"         = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
-"XF86AudioMicMute"      = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
-"XF86AudioPlay"         = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
-"XF86AudioStop"         = { action = "spawn noctalia msg media stop", allow_when_locked = true, repeat = false }
-"XF86AudioPrev"         = { action = "spawn noctalia msg media previous", allow_when_locked = true, repeat = false }
-"XF86AudioNext"         = { action = "spawn noctalia msg media next", allow_when_locked = true, repeat = false }
-"XF86MonBrightnessUp"   = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up 10", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down 10", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioStop" = { action = "spawn noctalia msg media stop", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
 # ---- Mirror the focused output (falls back to eDP-1) -------------------------
 "Mod+Ctrl+E" = { action = 'spawn o=$(umbriel outputs --json 2>/dev/null | jq -r "[.[]? | select(.focused == true) | .name][0] // empty" 2>/dev/null); wl-mirror "${o:-eDP-1}"', repeat = false }
 
 # ---- Focus -------------------------------------------------------------------
-"Mod+Left"  = "window-focus-left"
-"Mod+Down"  = "window-focus-down"
-"Mod+Up"    = "window-focus-up"
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
 "Mod+Right" = "window-focus-right"
-"Mod+H"     = "window-focus-left"
-"Mod+J"     = "window-focus-or-workspace-down"
-"Mod+K"     = "window-focus-or-workspace-up"
-"Mod+L"     = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-or-workspace-down"
+"Mod+K" = "window-focus-or-workspace-up"
+"Mod+L" = "window-focus-right"
 
 # ---- Move --------------------------------------------------------------------
-"Mod+Ctrl+Left"  = "column-move-left"
-"Mod+Ctrl+Down"  = "window-move-down"
-"Mod+Ctrl+Up"    = "window-move-up"
+"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+Down" = "window-move-down"
+"Mod+Ctrl+Up" = "window-move-up"
 "Mod+Ctrl+Right" = "column-move-right"
-"Mod+Ctrl+H"     = "column-move-left"
-"Mod+Ctrl+J"     = "window-move-or-workspace-down"
-"Mod+Ctrl+K"     = "window-move-or-workspace-up"
-"Mod+Ctrl+L"     = "column-move-right"
+"Mod+Ctrl+H" = "column-move-left"
+"Mod+Ctrl+J" = "window-move-or-workspace-down"
+"Mod+Ctrl+K" = "window-move-or-workspace-up"
+"Mod+Ctrl+L" = "column-move-right"
 
-"Mod+Home"      = "column-focus-first"
-"Mod+End"       = "column-focus-last"
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
 "Mod+Ctrl+Home" = "column-move-to-first"
-"Mod+Ctrl+End"  = "column-move-to-last"
+"Mod+Ctrl+End" = "column-move-to-last"
 
 # ---- Monitors ----------------------------------------------------------------
-"Mod+Shift+Left"  = "output-focus-left"
-"Mod+Shift+Down"  = "output-focus-down"
-"Mod+Shift+Up"    = "output-focus-up"
+"Mod+Shift+Left" = "output-focus-left"
+"Mod+Shift+Down" = "output-focus-down"
+"Mod+Shift+Up" = "output-focus-up"
 "Mod+Shift+Right" = "output-focus-right"
-"Mod+Shift+H"     = "output-focus-left"
-"Mod+Shift+J"     = "output-focus-down"
-"Mod+Shift+K"     = "output-focus-up"
-"Mod+Shift+L"     = "output-focus-right"
+"Mod+Shift+H" = "output-focus-left"
+"Mod+Shift+J" = "output-focus-down"
+"Mod+Shift+K" = "output-focus-up"
+"Mod+Shift+L" = "output-focus-right"
 
-"Mod+Shift+Ctrl+Left"  = "column-move-to-output-left"
-"Mod+Shift+Ctrl+Down"  = "column-move-to-output-down"
-"Mod+Shift+Ctrl+Up"    = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
 "Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
-"Mod+Shift+Ctrl+H"     = "column-move-to-output-left"
-"Mod+Shift+Ctrl+J"     = "column-move-to-output-down"
-"Mod+Shift+Ctrl+K"     = "column-move-to-output-up"
-"Mod+Shift+Ctrl+L"     = "column-move-to-output-right"
+"Mod+Shift+Ctrl+H" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+J" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+K" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+L" = "column-move-to-output-right"
 
 # ---- Workspaces --------------------------------------------------------------
 "Mod+Page_Down" = "workspace-next"
-"Mod+Page_Up"   = "workspace-previous"
-"Mod+U"         = "workspace-next"
-"Mod+I"         = "workspace-previous"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+U" = "workspace-next"
+"Mod+I" = "workspace-previous"
 
 "Mod+Ctrl+Page_Down" = "column-move-to-workspace-next"
-"Mod+Ctrl+Page_Up"   = "column-move-to-workspace-previous"
-"Mod+Ctrl+U"         = "column-move-to-workspace-next"
-"Mod+Ctrl+I"         = "column-move-to-workspace-previous"
+"Mod+Ctrl+Page_Up" = "column-move-to-workspace-previous"
+"Mod+Ctrl+U" = "column-move-to-workspace-next"
+"Mod+Ctrl+I" = "column-move-to-workspace-previous"
 
 "Mod+Shift+Page_Down" = "workspace-move-down"
-"Mod+Shift+Page_Up"   = "workspace-move-up"
-"Mod+Shift+U"         = "workspace-move-down"
-"Mod+Shift+I"         = "workspace-move-up"
+"Mod+Shift+Page_Up" = "workspace-move-up"
+"Mod+Shift+U" = "workspace-move-down"
+"Mod+Shift+I" = "workspace-move-up"
 
 "Mod+1" = "workspace-switch --index 1"
 "Mod+2" = "workspace-switch --index 2"
@@ -379,62 +371,62 @@ block_capture = true
 "Mod+Ctrl+9" = "column-move-to-workspace --index 9"
 
 # ---- Mouse wheel -------------------------------------------------------------
-"Mod+WheelDown"      = { action = "workspace-next", cooldown_ms = 150 }
-"Mod+WheelUp"        = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
 "Mod+Ctrl+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
-"Mod+Ctrl+WheelUp"   = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
 
-"Mod+WheelRight"      = "window-focus-right"
-"Mod+WheelLeft"       = "window-focus-left"
+"Mod+WheelRight" = "window-focus-right"
+"Mod+WheelLeft" = "window-focus-left"
 "Mod+Ctrl+WheelRight" = "column-move-right"
-"Mod+Ctrl+WheelLeft"  = "column-move-left"
+"Mod+Ctrl+WheelLeft" = "column-move-left"
 
-"Mod+Shift+WheelDown"      = "window-focus-right"
-"Mod+Shift+WheelUp"        = "window-focus-left"
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
 "Mod+Ctrl+Shift+WheelDown" = "column-move-right"
-"Mod+Ctrl+Shift+WheelUp"   = "column-move-left"
+"Mod+Ctrl+Shift+WheelUp" = "column-move-left"
 
 # ---- Columns -----------------------------------------------------------------
-"Mod+BracketLeft"  = "window-consume-or-expel-left"
+"Mod+BracketLeft" = "window-consume-or-expel-left"
 "Mod+BracketRight" = "window-consume-or-expel-right"
-"Mod+Comma"        = "window-consume-from-right"     # niri: consume-window-into-column
-"Mod+Period"       = "window-consume-or-expel-right" # niri: expel-window-from-column (expels the focused window)
+"Mod+Comma" = "window-consume-from-right"            # niri: consume-window-into-column
+"Mod+Period" = "window-consume-or-expel-right"       # niri: expel-window-from-column (expels the focused window)
 
 # ---- Sizing ------------------------------------------------------------------
-"Mod+R"            = "window-cycle-primary-extent"
-"Mod+Shift+R"      = "window-cycle-primary-extent-back"
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
 "Mod+Ctrl+Shift+R" = "window-cycle-secondary-extent"
-"Mod+Ctrl+R"       = "window-cycle-secondary-extent-back"  # niri: reset-window-height (no reset action)
+"Mod+Ctrl+R" = "window-cycle-secondary-extent-back"  # niri: reset-window-height (no reset action)
 
-"Mod+F"       = { action = "window-toggle-maximize", repeat = false }          # niri: maximize-column
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }             # niri: maximize-column
 "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
-"Mod+M"       = { action = "window-toggle-maximize-to-edges", repeat = false }
-"Mod+Ctrl+F"  = { action = "window-set-primary-extent 1.0", repeat = false }   # niri: expand-column-to-available-width (approx.)
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+Ctrl+F" = { action = "window-set-primary-extent 1.0", repeat = false } # niri: expand-column-to-available-width (approx.)
 
-"Mod+C"      = "column-center"
-"Mod+Ctrl+C" = "column-center"   # niri: center-visible-columns (no equivalent)
+"Mod+C" = "column-center"
+"Mod+Ctrl+C" = "column-center" # niri: center-visible-columns (no equivalent)
 
-"Mod+Minus"       = "window-modify-primary-extent -0.1"
-"Mod+Equal"       = "window-modify-primary-extent +0.1"
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
 "Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
 "Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
 
 # ---- Floating / tabs ---------------------------------------------------------
-"Mod+V"       = { action = "window-toggle-floating", repeat = false }
+"Mod+V" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
-"Mod+W"       = { action = "column-toggle-tabbed", repeat = false }
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
 
 # ---- Screenshots (Noctalia) --------------------------------------------------
 # niri saved to ~/Pictures/Screenshots and copied to the clipboard.
-"Print"      = { action = 'spawn noctalia msg screenshot-region --save-to-file --copy-to-clipboard --directory "$HOME/Pictures/Screenshots"', repeat = false }
+"Print" = { action = 'spawn noctalia msg screenshot-region --save-to-file --copy-to-clipboard --directory "$HOME/Pictures/Screenshots"', repeat = false }
 "Ctrl+Print" = { action = 'spawn noctalia msg screenshot-fullscreen --save-to-file --copy-to-clipboard --directory "$HOME/Pictures/Screenshots"', repeat = false }
-"Alt+Print"  = { action = 'spawn noctalia msg screenshot-window --save-to-file --copy-to-clipboard --directory "$HOME/Pictures/Screenshots"', repeat = false }
+"Alt+Print" = { action = 'spawn noctalia msg screenshot-window --save-to-file --copy-to-clipboard --directory "$HOME/Pictures/Screenshots"', repeat = false }
 
 # ---- Session -----------------------------------------------------------------
-"Mod+Escape"      = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
-"Mod+Shift+E"     = { action = "session-quit", repeat = false }   # asks for confirmation, like niri
+"Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+Shift+E" = { action = "session-quit", repeat = false }                                         # asks for confirmation, like niri
 "Ctrl+Alt+Delete" = { action = "session-quit", repeat = false }
-"Mod+Shift+P"     = { action = "dpms-off", repeat = false }       # niri: power-off-monitors
+"Mod+Shift+P" = { action = "dpms-off", repeat = false }                                             # niri: power-off-monitors
 
 [include.optional]
 files = ["noctalia.toml"]
